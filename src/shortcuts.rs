@@ -316,6 +316,10 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("ki_lnk_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
+        // Resolve 8.3 short paths (e.g. RUNNER~1 on GitHub Actions) to match COM IShellLink::GetPath.
+        let dir = std::fs::canonicalize(&dir)
+            .map(|p| PathBuf::from(p.to_string_lossy().trim_start_matches(r"\\?\")))
+            .unwrap_or(dir);
 
         let target1 = dir.join("App1.exe");
         let target2 = dir.join("App2.exe");
