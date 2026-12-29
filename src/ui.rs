@@ -33,6 +33,7 @@ use wry::http::Response;
 use wry::{WebContext, WebViewBuilder};
 
 const INDEX_HTML: &str = include_str!("../ui/index.html");
+const APP_ICON_ICO: &[u8] = include_bytes!("../resources/KerkenezDev.ico");
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "cmd", rename_all = "snake_case")]
@@ -1433,12 +1434,18 @@ pub fn run_hub_window(manifest_override: Option<String>) {
     let ipc_proxy = proxy.clone();
 
     let webview = match WebViewBuilder::with_web_context(&mut web_context)
-        .with_custom_protocol("kerkenez".into(), |_id, _req| {
+        .with_custom_protocol("kerkenez".into(), |_id, req| {
+            if req.uri().path() == "/app-icon.ico" {
+                return Response::builder()
+                    .header(CONTENT_TYPE, "image/x-icon")
+                    .body(APP_ICON_ICO.to_vec().into())
+                    .unwrap();
+            }
             Response::builder()
                 .header(CONTENT_TYPE, "text/html; charset=utf-8")
                 .header(
                     "Content-Security-Policy",
-                    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none';",
+                    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none';",
                 )
                 .body(INDEX_HTML.as_bytes().to_vec().into())
                 .unwrap()
