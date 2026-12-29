@@ -17,10 +17,17 @@ use std::sync::{Arc, Mutex};
 use tao::dpi::LogicalSize;
 use tao::event::{Event, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
-use tao::window::WindowBuilder;
+use tao::platform::windows::WindowExtWindows;
+use tao::window::{Window, WindowBuilder};
 use windows::core::PCWSTR;
+use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Shell::ShellExecuteW;
-use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+use windows::Win32::UI::WindowsAndMessaging::{
+    GetSystemMetrics, LoadIconW, LoadImageW, SendMessageW, HICON, ICON_BIG, ICON_SMALL,
+    IMAGE_ICON, LR_SHARED, SM_CXICON, SM_CXSMICON, SM_CYICON, SM_CYSMICON, SW_SHOWNORMAL,
+    WM_SETICON,
+};
 use wry::http::header::CONTENT_TYPE;
 use wry::http::Response;
 use wry::{WebContext, WebViewBuilder};
@@ -1348,6 +1355,47 @@ fn handle_ipc(
     }
 }
 
+fn apply_window_icon(window: &Window) {
+    unsafe {
+        let hwnd = HWND(window.hwnd() as *mut std::ffi::c_void);
+        let Ok(hinstance) = GetModuleHandleW(None) else {
+            return;
+        };
+        let load_sized = |cx_metric, cy_metric| -> Option<HICON> {
+            let cx = GetSystemMetrics(cx_metric);
+            let cy = GetSystemMetrics(cy_metric);
+            LoadImageW(
+                Some(hinstance.into()),
+                PCWSTR(1 as *const u16),
+                IMAGE_ICON,
+                cx,
+                cy,
+                LR_SHARED,
+            )
+            .ok()
+            .map(|h| HICON(h.0))
+            .or_else(|| LoadIconW(Some(hinstance.into()), PCWSTR(1 as *const u16)).ok())
+        };
+
+        if let Some(big) = load_sized(SM_CXICON, SM_CYICON) {
+            let _ = SendMessageW(
+                hwnd,
+                WM_SETICON,
+                Some(WPARAM(ICON_BIG as usize)),
+                Some(LPARAM(big.0 as isize)),
+            );
+        }
+        if let Some(small) = load_sized(SM_CXSMICON, SM_CYSMICON) {
+            let _ = SendMessageW(
+                hwnd,
+                WM_SETICON,
+                Some(WPARAM(ICON_SMALL as usize)),
+                Some(LPARAM(small.0 as isize)),
+            );
+        }
+    }
+}
+
 /// Launches the local Edge WebView2 Hub UI window.
 pub fn run_hub_window(manifest_override: Option<String>) {
     let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
@@ -1365,6 +1413,7 @@ pub fn run_hub_window(manifest_override: Option<String>) {
             return;
         }
     };
+    apply_window_icon(&window);
 
     let wv2_data_dir = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
