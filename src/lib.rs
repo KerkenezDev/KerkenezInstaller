@@ -1,0 +1,13 @@
+pub mod checker;
+pub mod config;
+pub mod downloader;
+pub mod manifest;
+pub mod prereqs;
+pub mod process;
+pub mod registry;
+pub mod self_update;
+pub mod semver;
+pub mod shortcuts;
+pub mod swapper;
+pub mod tray;
+pub mod ui;

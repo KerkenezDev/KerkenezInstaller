@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none';" />
+  <title>Kerkenez Installer</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --bg-glow: radial-gradient(900px 360px at 50% -120px, rgba(37, 99, 235, 0.08), transparent 65%);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e8eef5;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --ink: #18212b;
+      --ink-soft: #334155;
+      --muted: #5b6776;
+      --subtle: #8b96a5;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --accent-ring: rgba(37, 99, 235, 0.28);
+      --spotlight: rgba(37, 99, 235, 0.07);
+      --ok-bg: #ecfdf5;
+      --ok-ink: #047857;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-border: #fde68a;
+      --err-bg: #fef2f2;
+      --err-ink: #b91c1c;
+      --err-border: #fecaca;
+      --cat-suite-bg: rgba(37, 99, 235, 0.10);
+      --cat-suite-ink: #1d4ed8;
+      --cat-spec-bg: rgba(124, 58, 237, 0.10);
+      --cat-spec-ink: #6d28d9;
+      --cat-game-bg: rgba(16, 185, 129, 0.12);
+      --cat-game-ink: #047857;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 0 transparent;
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 22px 54px -12px rgba(15, 23, 42, 0.24);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0e14;
+        --bg-glow: radial-gradient(950px 380px at 50% -130px, rgba(59, 130, 246, 0.14), transparent 65%);
+        --surface: #11161f;
+        --surface-2: #18202c;
+        --surface-3: #202a3a;
+        --glass: rgba(11, 14, 20, 0.78);
+        --glass-strong: rgba(17, 22, 31, 0.90);
+        --ink: #eef2f7;
+        --ink-soft: #cbd5e1;
+        --muted: #93a1b5;
+        --subtle: #64748b;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-ring: rgba(59, 130, 246, 0.35);
+        --spotlight: rgba(96, 165, 250, 0.10);
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-ink: #6ee7b7;
+        --ok-border: rgba(16, 185, 129, 0.28);
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-ink: #fcd34d;
+        --warn-border: rgba(245, 158, 11, 0.28);
+        --err-bg: rgba(239, 68, 68, 0.12);
+        --err-ink: #fca5a5;
+        --err-border: rgba(239, 68, 68, 0.28);
+        --cat-suite-bg: rgba(59, 130, 246, 0.15);
+        --cat-suite-ink: #93c5fd;
+        --cat-spec-bg: rgba(167, 139, 250, 0.15);
+        --cat-spec-ink: #c4b5fd;
+        --cat-game-bg: rgba(52, 211, 153, 0.15);
+        --cat-game-ink: #6ee7b7;
+        --shadow-sm: none;
+        --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+        --shadow-lg: 0 26px 64px -14px rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b0e14;
+      --bg-glow: radial-gradient(950px 380px at 50% -130px, rgba(59, 130, 246, 0.14), transparent 65%);
+      --surface: #11161f;
+      --surface-2: #18202c;
+      --surface-3: #202a3a;
+      --glass: rgba(11, 14, 20, 0.78);
+      --glass-strong: rgba(17, 22, 31, 0.90);
+      --ink: #eef2f7;
+      --ink-soft: #cbd5e1;
+      --muted: #93a1b5;
+      --subtle: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-ring: rgba(59, 130, 246, 0.35);
+      --spotlight: rgba(96, 165, 250, 0.10);
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-ink: #6ee7b7;
+      --ok-border: rgba(16, 185, 129, 0.28);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-ink: #fcd34d;
+      --warn-border: rgba(245, 158, 11, 0.28);
+      --err-bg: rgba(239, 68, 68, 0.12);
+      --err-ink: #fca5a5;
+      --err-border: rgba(239, 68, 68, 0.28);
+      --cat-suite-bg: rgba(59, 130, 246, 0.15);
+      --cat-suite-ink: #93c5fd;
+      --cat-spec-bg: rgba(167, 139, 250, 0.15);
+      --cat-spec-ink: #c4b5fd;
+      --cat-game-bg: rgba(52, 211, 153, 0.15);
+      --cat-game-ink: #6ee7b7;
+      --shadow-sm: none;
+      --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 26px 64px -14px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -220px 0; }
+      100% { background-position: 220px 0; }
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--subtle); background-clip: content-box; }
+
+    .svg-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .svg-icon.sm { width: 12.5px; height: 12.5px; }
+    .svg-icon.lg { width: 16px; height: 16px; }
+    .spin { animation: spin 0.8s linear infinite; }
+
+    /* Sticky Frosted Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 22px;
+      display: grid;
+      grid-template-columns: auto minmax(200px, 420px) auto;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--ink); color: var(--surface);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .brand-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 7px; }
+    .brand h1 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+    .ver-badge {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 10.5px; font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+    .status-line {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11.5px; color: var(--muted); white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+    .status-dot.updates {
+      background: var(--accent);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    .status-dot.loading {
+      background: var(--subtle);
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+
+    /* Command Search Bar */
+    .cmd-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0 9px;
+      height: 34px;
+      gap: 8px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .cmd-search:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .cmd-search .search-icon { color: var(--subtle); }
+    .cmd-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      min-width: 0;
+    }
+    .cmd-search input::placeholder { color: var(--subtle); }
+    .kbd-hint {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--subtle);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .search-clear {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 5px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover { color: var(--ink); background: var(--surface-2); }
+    .search-clear.show { display: inline-flex; }
+
+    .header-actions { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 22px 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* Banners */
+    .banner {
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-ring);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      animation: fadeUp 0.3s var(--ease-out);
+    }
+    .banner-left { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+    .banner-left .svg-icon { color: var(--accent); }
+
+    /* Toolbar: Segmented Tabs + Summary Counters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.2s var(--ease-spring), box-shadow 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-count {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--subtle);
+      background: transparent;
+      padding: 0 4px;
+      border-radius: 999px;
+    }
+    .tab-btn.active .tab-count {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .summary-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.2s var(--ease-spring);
+    }
+    .stat-pill:hover { border-color: var(--border-strong); color: var(--ink); transform: translateY(-1px); }
+    .stat-pill strong {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .stat-pill.has-updates {
+      border-color: var(--accent-ring);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .stat-pill.has-updates strong { color: var(--accent); }
+
+    /* Sections */
+    .hub-section { display: flex; flex-direction: column; gap: 11px; scroll-margin-top: 76px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .section-head h2 {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .count {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .section-head-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 11px;
+    }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Cards & Rows */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      transition:
+        transform 0.28s var(--ease-spring),
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.22s var(--ease-out);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 60%);
+      transition: opacity 0.22s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+
+    .card.animate-in {
+      animation: fadeUp 0.34s var(--ease-out) both;
+      animation-delay: calc(var(--stagger, 0) * 28ms);
+    }
+
+    .card.update-card {
+      border-color: var(--accent-ring);
+      background: linear-gradient(95deg, var(--accent-soft), var(--surface) 42%);
+    }
+    .card.avail-card { cursor: default; }
+    .card.avail-card.selectable { cursor: pointer; }
+    .card.avail-card.selectable:hover { transform: translateY(-2px); }
+    .card.avail-card.is-selected {
+      border-color: var(--accent);
+      background: linear-gradient(155deg, var(--accent-soft), var(--surface) 60%);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+    }
+
+    .row-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .row-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .row-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--cat-suite-bg);
+      color: var(--cat-suite-ink);
+    }
+    .monogram.cat-specialized { background: var(--cat-spec-bg); color: var(--cat-spec-ink); }
+    .monogram.cat-gaming { background: var(--cat-game-bg); color: var(--cat-game-ink); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-identity { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .card-title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .card-title {
+      font-size: 13.75px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      color: var(--ink);
+    }
+    .title-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: color 0.14s ease;
+    }
+    .title-btn:hover { color: var(--accent); }
+    .card-sub {
+      font-size: 11px;
+      color: var(--subtle);
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-desc {
+      font-size: 12.25px;
+      color: var(--muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .card-path {
+      font-size: 11px;
+      color: var(--subtle);
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Circular Spring Selection Indicator */
+    .select-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.75px solid var(--border-strong);
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .card.avail-card.selectable:hover .select-indicator {
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+    .card.is-selected .select-indicator {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+    .select-indicator .svg-icon {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    .card.is-selected .select-indicator .svg-icon {
+      opacity: 1;
+      animation: checkPop 0.24s var(--ease-spring) forwards;
+    }
+
+    /* Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .pill.mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+    .pill.err { background: var(--err-bg); color: var(--err-ink); border-color: var(--err-border); }
+    .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-ring); }
+    .pill.cat-suite { background: var(--cat-suite-bg); color: var(--cat-suite-ink); border-color: transparent; }
+    .pill.cat-specialized { background: var(--cat-spec-bg); color: var(--cat-spec-ink); border-color: transparent; }
+    .pill.cat-gaming { background: var(--cat-game-bg); color: var(--cat-game-ink); border-color: transparent; }
+
+    /* Buttons & Repo Links */
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-shrink: 0; }
+    .row-actions {
+      display: grid;
+      grid-template-columns: 82px 38px 30px 72px 108px 30px;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .row-actions > * {
+      width: 100%;
+      height: 30px;
+      justify-content: center;
+    }
+    .row-actions .action-spacer {
+      display: block;
+      width: 100%;
+      height: 30px;
+      pointer-events: none;
+    }
+    .row-actions .repo-link {
+      padding: 0;
+      gap: 3px;
+    }
+    .row-actions .btn-icon-sm {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+    .btn-cli {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 0 8px;
+    }
+    .btn-cli:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+    .btn-cli.is-installed {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+    .btn-cli.is-installed:hover:not(:disabled) {
+      background: var(--ok-bg);
+      border-color: var(--ok-ink);
+      color: var(--ok-ink);
+    }
+    .btn-launch {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .btn-launch:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent);
+    }
+    .btn-primary-slot {
+      min-width: 108px;
+      height: 30px;
+      padding: 0 12px;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .pill.btn-primary-slot {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .card-footer .repo-link { height: 30px; }
+    .card-footer .actions { gap: 8px; flex-wrap: nowrap; }
+    .card-footer .btn-icon-sm { width: 30px; height: 30px; padding: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 560;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-spring), background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .btn-icon { padding: 6px; width: 32px; height: 32px; }
+    .btn-icon-sm { padding: 4px; width: 28px; height: 28px; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 5px 7px;
+    }
+    .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--surface-2); }
+    .btn-danger:hover:not(:disabled) { color: var(--err-ink); background: var(--err-bg); border-color: var(--err-border); }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 7px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 550;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .repo-link:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .repo-link .arrow-icon { transition: transform 0.2s var(--ease-spring); }
+    .repo-link:hover .arrow-icon { transform: translate(1.5px, -1.5px); }
+
+    /* Expandable Inline Install Panel */
+    .install-panel {
+      margin-top: 2px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      animation: fadeUp 0.22s var(--ease-out);
+    }
+    .field-row { display: flex; gap: 6px; align-items: center; }
+    .field-row input[type="text"] {
+      flex: 1;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field-row input[type="text"]:focus { border-color: var(--accent); }
+    label.check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+    label.check input[type="checkbox"] { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+
+    .callout {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .callout.error { border-color: var(--err-border); background: var(--err-bg); color: var(--err-ink); }
+
+    /* Floating Multi-Select Batch Action Bar */
+    .batch-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(96px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 32;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      padding: 8px 10px 8px 12px;
+      border-radius: 999px;
+      max-width: calc(100vw - 32px);
+      transition: transform 0.42s var(--ease-spring), opacity 0.22s ease, visibility 0.22s ease, bottom 0.35s var(--ease-spring);
+    }
+    .batch-bar.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+    .batch-bar.raised { bottom: 86px; }
+    .batch-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-ring);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .batch-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+    .batch-toggles { display: flex; align-items: center; gap: 4px; }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .toggle-pill:hover { color: var(--ink); border-color: var(--border-strong); }
+    .toggle-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-ring);
+    }
+    .batch-actions { display: flex; align-items: center; gap: 5px; }
+    .batch-bar .btn-primary { border-radius: 999px; padding: 6px 13px; }
+    .batch-bar .btn-ghost { border-radius: 999px; }
+
+    /* Sticky Bottom Queue Dock */
+    .queue-dock {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transform: translateY(100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.36s var(--ease-spring), opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .queue-dock.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    .queue-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+    .queue-summary { font-size: 11.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+    .queue-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .q-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .q-chip.staged { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .q-chip.failed { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+    .q-chip.downloading {
+      background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(59,130,246,0.28) 50%, var(--accent-soft) 100%);
+      background-size: 220px 100%;
+      border-color: var(--accent-ring);
+      color: var(--accent);
+      animation: shimmer 1.25s linear infinite;
+    }
+    .q-chip button {
+      border: none; background: transparent; color: inherit; cursor: pointer;
+      font-size: 13px; line-height: 1; padding: 0 2px; opacity: 0.72;
+      display: inline-flex; align-items: center;
+    }
+    .q-chip button:hover { opacity: 1; }
+    .queue-right { display: flex; gap: 8px; align-items: center; }
+
+    /* Toast */
+    .status-bar {
+      position: fixed;
+      top: 66px;
+      right: 20px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 560;
+      box-shadow: var(--shadow-lg);
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(-10px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.28s var(--ease-spring), opacity 0.2s ease, visibility 0.2s ease;
+      pointer-events: none;
+    }
+    .status-bar.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+    .status-bar.error { background: #991b1b; color: #fff; }
+
+    /* Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 12, 20, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .backdrop.open { opacity: 1; visibility: visible; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .backdrop.open .modal { transform: translateY(0) scale(1); }
+    .modal h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .modal-body { display: flex; flex-direction: column; gap: 11px; font-size: 12.5px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+
+    /* Slide-over App Inspector Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(8, 12, 20, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 46;
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease-out);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .drawer-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.58; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .meta-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .meta-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subtle); font-weight: 700; }
+    .meta-val { font-size: 12.25px; color: var(--ink); font-weight: 600; word-break: break-word; font-variant-numeric: tabular-nums; }
+    .meta-val.mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 11px; font-weight: 500; }
+    .drawer-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 18px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      text-align: center;
+      background: var(--surface);
+    }
+    .muted-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: auto 1fr auto; padding: 10px 14px; gap: 10px; }
+      .kbd-hint { display: none; }
+      .container { padding: 14px 14px 160px; }
+      .row-layout { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+      .row-actions > * { width: auto; }
+      .row-actions .action-spacer { display: none; }
+      .batch-bar { flex-wrap: wrap; justify-content: center; border-radius: 16px; padding: 10px 12px; }
+      .batch-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4v16" />
+          <path d="M17.5 4L8.5 12l9 8" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>Kerkenez Installer</h1>
+          <span class="ver-badge" id="selfVer">v0.1.0</span>
+        </div>
+        <div class="status-line">
+          <span class="status-dot loading" id="statusDot"></span>
+          <span id="manifestMeta">Syncing releases…</span>
+        </div>
+      </div>
+    </div>
+
+    <label class="cmd-search" aria-label="Search apps">
+      <span class="search-icon" id="searchIconSlot"></span>
+      <input id="searchBox" type="text" placeholder="Search apps, repos, stacks…" autocomplete="off" spellcheck="false" />
+      <button class="search-clear" id="btnClearSearch" type="button" title="Clear search"></button>
+      <span class="kbd-hint">Ctrl K</span>
+    </label>
+
+    <div class="header-actions">
+      <button class="btn btn-icon" id="btnTheme" title="Theme: Auto" aria-label="Toggle theme"></button>
+      <button class="btn" id="btnRefresh" title="Re-fetch releases.json &amp; rescan registry (Ctrl+R)"></button>
+      <button class="btn" id="btnSettings" title="Settings"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="selfUpdateBanner" class="banner" style="display:none;"></div>
+    <div id="errorBanner" class="callout error" style="display:none;"></div>
+
+    <div class="toolbar">
+      <div class="segmented" id="sectionTabs" role="tablist" aria-label="App categories">
+        <button class="tab-btn active" role="tab" data-sec="all">All <span class="tab-count" id="cntAll">0</span></button>
+        <button class="tab-btn" role="tab" data-sec="suite">Desktop Suite <span class="tab-count" id="cntSuite">0</span></button>
+        <button class="tab-btn" role="tab" data-sec="specialized">Specialized <span class="tab-count" id="cntSpec">0</span></button>
+        <button class="tab-btn" role="tab" data-sec="gaming">Gaming <span class="tab-count" id="cntGaming">0</span></button>
+      </div>
+      <div class="summary-stats" id="summaryStats">
+        <button class="stat-pill" id="statUpdates" style="display:none;"><strong id="statUpdatesNum">0</strong> Updates</button>
+        <button class="stat-pill" id="statInstalled"><strong id="statInstalledNum">0</strong> Installed</button>
+        <button class="stat-pill" id="statAvailable"><strong id="statAvailableNum">0</strong> Available</button>
+      </div>
+    </div>
+
+    <section class="hub-section" id="updatesSection" style="display:none;">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2>Updates Available <span class="count" id="updatesCount">0</span></h2>
+        </div>
+        <div class="section-head-actions">
+          <button class="btn btn-primary btn-sm" id="btnUpdateAll"></button>
+        </div>
+      </div>
+      <div class="list" id="updatesList"></div>
+    </section>
+
+    <section class="hub-section" id="installedSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2>Installed Apps <span class="count" id="installedCount">0</span></h2>
+        </div>
+      </div>
+      <div class="list" id="installedList"></div>
+    </section>
+
+    <section class="hub-section" id="availableSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2>Available to Install <span class="count" id="availableCount">0</span></h2>
+          <span class="pill accent" id="selectedBadge" style="display:none;"></span>
+        </div>
+        <div class="section-head-actions">
+          <span class="muted-note" id="multiHint" style="font-size:11.5px; display:none;">Click cards to multi-select</span>
+          <button class="btn btn-sm" id="btnSelectAllAvail" style="display:none;">Select All</button>
+        </div>
+      </div>
+      <div class="grid" id="availableGrid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Multi-Select Batch Action Bar -->
+  <div class="batch-bar" id="batchBar" aria-live="polite">
+    <span class="batch-count" id="batchCount">0 selected</span>
+    <div class="batch-divider"></div>
+    <div class="batch-toggles">
+      <button class="toggle-pill active" id="btStartMenu" type="button" title="Create Start Menu shortcuts">Start Menu</button>
+      <button class="toggle-pill active" id="btDesktop" type="button" title="Create Desktop shortcuts">Desktop</button>
+      <button class="toggle-pill active" id="btCli" type="button" title="Install companion CLI tools to PATH when available">CLI tools</button>
+    </div>
+    <div class="batch-divider"></div>
+    <div class="batch-actions">
+      <button class="btn btn-ghost btn-sm" id="btnBatchClear" type="button">Clear</button>
+      <button class="btn btn-primary btn-sm" id="btnBatchInstall" type="button">Install Selected</button>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Queue Dock -->
+  <div class="queue-dock" id="queueDock">
+    <div class="queue-left">
+      <div class="queue-summary" id="queueSummary"></div>
+      <div class="queue-items" id="queueItems"></div>
+    </div>
+    <div class="queue-right">
+      <button class="btn btn-sm" id="btnClearQueue">Clear</button>
+      <button class="btn btn-primary btn-sm" id="btnApplyQueue">Relaunch &amp; Complete</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
+
+  <!-- Slide-Over App Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="inspectorDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="card-identity" id="drawerTitleArea"></div>
+      <button class="btn btn-ghost btn-icon-sm" id="btnCloseDrawer" aria-label="Close details"></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Relaunch & Complete Modal -->
+  <div class="backdrop" id="confirmBackdrop">
+    <div class="modal">
+      <h3 id="confirmTitle">Complete Installation</h3>
+      <div class="modal-body" id="confirmBody"></div>
+      <div class="modal-footer">
+        <button class="btn" id="btnCancelPlan">Not Now</button>
+        <button class="btn btn-primary" id="btnApplyPlan">Relaunch &amp; Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / First-Run Welcome Modal -->
+  <div class="backdrop" id="settingsBackdrop">
+    <div class="modal">
+      <h3 id="settingsTitle">Settings</h3>
+      <div class="modal-body">
+        <p class="muted-note" id="firstRunIntro" style="display:none;">
+          Configure your preferences once. The startup update checker runs silently in pure Rust and exits in ~50 ms with 0 MB RAM if everything is up to date.
+        </p>
+        <label class="check">
+          <input type="checkbox" id="optStartupCheck" />
+          Check for updates at Windows startup (zero RAM when up to date)
+        </label>
+        <label class="check">
+          <input type="checkbox" id="optBalloon" />
+          Show tray notification balloon when updates are found
+        </label>
+        <div id="firstRunShortcuts" style="display:none; flex-direction:column; gap:7px; margin-top:2px; padding-top:9px; border-top:1px solid var(--border);">
+          <label class="check" id="relocateRow" style="display:none;">
+            <input type="checkbox" id="optRelocateSelf" checked />
+            <span id="relocateLabel">Install Kerkenez Installer to %LOCALAPPDATA%\Programs\Kerkenez\KerkenezInstaller</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="optFirstStartMenu" checked />
+            Add Kerkenez Installer to Start Menu (Programs\Kerkenez)
+          </label>
+          <label class="check">
+            <input type="checkbox" id="optFirstDesktop" />
+            Add Kerkenez Installer shortcut to Desktop
+          </label>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+          <span style="font-size:12px; color:var(--muted);">Default install folder (per-user apps)</span>
+          <div class="field-row">
+            <input type="text" id="optInstallRoot" />
+            <button class="btn" id="btnBrowseRoot">Browse…</button>
+          </div>
+        </div>
+        <div id="regularShortcutBtns" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+          <button class="btn btn-sm" id="btnSelfStartMenu">Add Start Menu Shortcut</button>
+          <button class="btn btn-sm" id="btnSelfDesktop">Add Desktop Shortcut</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:2px; padding-top:9px; border-top:1px solid var(--border);">
+          <button class="btn btn-ghost btn-sm" id="btnOpenWebsite"></button>
+          <button class="btn btn-ghost btn-sm" id="btnOpenGithub"></button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btnCloseSettings">Close</button>
+        <button class="btn btn-primary" id="btnSaveSettings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const ICON_PATHS = {
+        search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+        refresh: '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
+        settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+        github: '<path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>',
+        arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+        play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+        folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+        terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+        trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+        notes: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+        info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+      };
+
+      function svgIcon(name, extraClass) {
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", name === "github" ? "0" : "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("class", "svg-icon" + (extraClass ? " " + extraClass : ""));
+        const tmp = document.createElementNS(SVG_NS, "g");
+        // Constant trusted icon path definitions only (never user data).
+        tmp.innerHTML = ICON_PATHS[name] || "";
+        svg.appendChild(tmp);
+        return svg;
+      }
+
+      const THEME_ORDER = ["auto", "dark", "light"];
+      const state = {
+        data: null,
+        queue: [],
+        section: "all",
+        query: "",
+        expandedKey: null,
+        inspectorKey: null,
+        selectedKeys: new Set(),
+        batchOpts: { startMenu: true, desktop: true, cli: true },
+        refreshing: false,
+        applying: false,
+        firstRunShown: false,
+        isFirstRunModal: false,
+        browseTarget: null,
+        shouldAnimate: true,
+        theme: "auto",
+      };
+
+      function loadTheme() {
+        try {
+          const saved = localStorage.getItem("ki_theme");
+          if (saved && THEME_ORDER.includes(saved)) state.theme = saved;
+        } catch (_) {}
+        applyTheme();
+      }
+
+      function applyTheme() {
+        if (state.theme === "auto") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", state.theme);
+        const btn = document.getElementById("btnTheme");
+        const iconName = state.theme === "dark" ? "moon" : (state.theme === "light" ? "sun" : "monitor");
+        const label = state.theme[0].toUpperCase() + state.theme.slice(1);
+        btn.title = `Theme: ${label} (click to switch)`;
+        btn.replaceChildren(svgIcon(iconName));
+      }
+
+      function cycleTheme() {
+        const idx = THEME_ORDER.indexOf(state.theme);
+        state.theme = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+        try { localStorage.setItem("ki_theme", state.theme); } catch (_) {}
+        applyTheme();
+      }
+
+      function ipc(payload) {
+        window.ipc.postMessage(JSON.stringify(payload));
+      }
+
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null || v === undefined) continue;
+            if (k === "class") node.className = v;
+            else if (k === "text") node.textContent = String(v);
+            else if (k.startsWith("on") && typeof v === "function") {
+              node.addEventListener(k.slice(2).toLowerCase(), v);
+            } else if (typeof v === "boolean") {
+              if (v) node.setAttribute(k, "");
+            } else {
+              node.setAttribute(k, String(v));
+            }
+          }
+        }
+        if (children) {
+          for (const c of children) {
+            if (c === null || c === undefined) continue;
+            node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      function attachSpotlight(card) {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+        return card;
+      }
+
+      function unifiedCategory(section) {
+        const s = (section || "").toLowerCase();
+        if (s === "core" || s === "desktop") return "suite";
+        if (s === "gaming") return "gaming";
+        return "specialized";
+      }
+
+      function categoryLabel(section) {
+        const c = unifiedCategory(section);
+        if (c === "suite") return "Desktop Suite";
+        if (c === "gaming") return "Gaming";
+        return "Specialized";
+      }
+
+      function appMonogram(app) {
+        const clean = (app.name || app.key || "K").replace(/^Kerkenez\s*/i, "").trim();
+        const words = clean.split(/[\s\-_/&]+/).filter(Boolean);
+        let letters = "K";
+        if (words.length >= 2) letters = (words[0][0] + words[1][0]).toUpperCase();
+        else if (words.length === 1) letters = words[0].slice(0, 2).toUpperCase();
+        const cat = unifiedCategory(app.section);
+        return el("div", { class: `monogram cat-${cat}`, text: letters, "aria-hidden": "true" });
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return null;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function formatDate(iso) {
+        if (!iso) return null;
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return null;
+        return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function hasUnmetAdvisory(app) {
+        if (!app.dotnet_ok) return true;
+        return (app.recommendations || []).some(r => !r.satisfied);
+      }
+
+      let toastTimer = null;
+      function toast(msg, isError) {
+        const bar = document.getElementById("statusBar");
+        bar.replaceChildren(svgIcon(isError ? "info" : "check", "sm"), document.createTextNode(msg));
+        bar.className = "status-bar show" + (isError ? " error" : "");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { bar.className = "status-bar"; }, 3600);
+      }
+
+      function hideToast() {
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+        document.getElementById("statusBar").className = "status-bar";
+      }
+
+      function setRefreshing(active) {
+        state.refreshing = active;
+        const btn = document.getElementById("btnRefresh");
+        btn.disabled = active;
+        btn.replaceChildren(
+          svgIcon("refresh", active ? "sm spin" : "sm"),
+          document.createTextNode(active ? "Refreshing…" : "Refresh")
+        );
+      }
+
+      function queueItemFor(key) {
+        return state.queue.find(q => q.key.toLowerCase() === key.toLowerCase()) || null;
+      }
+
+      function isSelectable(app) {
+        if (app.status !== "not_installed" || !app.windows_ok) return false;
+        const q = queueItemFor(app.key);
+        return !q || q.status === "failed";
+      }
+
+      function pruneSelection() {
+        if (!state.data || state.selectedKeys.size === 0) return;
+        for (const k of Array.from(state.selectedKeys)) {
+          const app = state.data.apps.find(a => a.key === k);
+          if (!app || !isSelectable(app)) state.selectedKeys.delete(k);
+        }
+      }
+
+      function matchesQuery(app) {
+        if (!state.query) return true;
+        const q = state.query.toLowerCase();
+        const hay = `${app.name} ${app.key} ${app.repo || ""} ${app.stack || ""} ${app.description || ""} ${categoryLabel(app.section)}`.toLowerCase();
+        return hay.includes(q);
+      }
+
+      function matchesFilter(app) {
+        if (state.section !== "all" && unifiedCategory(app.section) !== state.section) return false;
+        return matchesQuery(app);
+      }
+
+      function repoLinkBtn(app, label) {
+        return el("button", {
+          class: "repo-link",
+          type: "button",
+          title: `Open ${app.repo_url || "GitHub repository"}`,
+          onclick: (e) => {
+            e.stopPropagation();
+            ipc({ cmd: "open_repo", key: app.key });
+          },
+        }, [
+          svgIcon("github", "sm"),
+          label ? el("span", { text: label }) : null,
+          svgIcon("arrowUpRight", "sm arrow-icon"),
+        ]);
+      }
+
+      function renderBatchBar() {
+        const bar = document.getElementById("batchBar");
+        const count = state.selectedKeys.size;
+        const dockVisible = state.queue.length > 0;
+        bar.classList.toggle("raised", dockVisible);
+        bar.classList.toggle("show", count > 0);
+        if (count === 0) return;
+
+        document.getElementById("batchCount").textContent = `${count} selected`;
+        document.getElementById("btnBatchInstall").replaceChildren(
+          svgIcon("download", "sm"),
+          document.createTextNode(`Install Selected (${count})`)
+        );
+        document.getElementById("btStartMenu").classList.toggle("active", state.batchOpts.startMenu);
+        document.getElementById("btDesktop").classList.toggle("active", state.batchOpts.desktop);
+        document.getElementById("btCli").classList.toggle("active", state.batchOpts.cli);
+      }
+
+      function renderQueueDock() {
+        const dock = document.getElementById("queueDock");
+        if (!state.queue.length) {
+          dock.classList.remove("show");
+          renderBatchBar();
+          return;
+        }
+        dock.classList.add("show");
+
+        const queued = state.queue.filter(q => q.status === "queued").length;
+        const downloading = state.queue.filter(q => q.status === "downloading").length;
+        const staged = state.queue.filter(q => q.status === "staged").length;
+        const failed = state.queue.filter(q => q.status === "failed").length;
+
+        const parts = [];
+        if (downloading) parts.push(`${downloading} downloading`);
+        if (queued) parts.push(`${queued} queued`);
+        if (staged) parts.push(`${staged} ready to apply`);
+        if (failed) parts.push(`${failed} failed`);
+        document.getElementById("queueSummary").textContent = "Queue · " + parts.join(" · ");
+
+        const items = state.queue.map(q => {
+          let cls = "q-chip";
+          let icon = null;
+          if (q.status === "downloading") { cls += " downloading"; icon = svgIcon("download", "sm"); }
+          else if (q.status === "staged") { cls += " staged"; icon = svgIcon("check", "sm"); }
+          else if (q.status === "failed") { cls += " failed"; icon = svgIcon("info", "sm"); }
+
+          const removeBtn = q.status !== "downloading"
+            ? el("button", {
+                title: "Remove from queue",
+                type: "button",
+                onclick: () => ipc({ cmd: "remove_queue_item", key: q.key }),
+              }, [svgIcon("x", "sm")])
+            : null;
+          return el("span", { class: cls, title: q.error || "" }, [icon, q.display_name, removeBtn]);
+        });
+        document.getElementById("queueItems").replaceChildren(...items);
+
+        const applyBtn = document.getElementById("btnApplyQueue");
+        applyBtn.replaceChildren(
+          svgIcon("sparkles", "sm"),
+          document.createTextNode(staged > 0 ? `Relaunch & Complete (${staged})` : "Relaunch & Complete")
+        );
+        applyBtn.disabled = staged === 0 || state.applying;
+        renderBatchBar();
+      }
+
+      function render() {
+        const d = state.data;
+        if (!d) return;
+        pruneSelection();
+
+        document.getElementById("selfVer").textContent = "v" + d.self_version;
+        const dot = document.getElementById("statusDot");
+        if (d.updates_available > 0) {
+          dot.className = "status-dot updates";
+          document.getElementById("manifestMeta").textContent =
+            `${d.updates_available} update${d.updates_available === 1 ? "" : "s"} ready · ${d.installed_count} installed`;
+        } else {
+          dot.className = "status-dot";
+          document.getElementById("manifestMeta").textContent =
+            `All up to date · ${d.installed_count} installed`;
+        }
+
+        const errBanner = document.getElementById("errorBanner");
+        if (d.error) {
+          errBanner.style.display = "flex";
+          errBanner.replaceChildren(svgIcon("info", "sm"), el("span", { text: d.error }));
+        } else {
+          errBanner.style.display = "none";
+        }
+
+        const selfBanner = document.getElementById("selfUpdateBanner");
+        if (d.self_update) {
+          selfBanner.style.display = "flex";
+          selfBanner.replaceChildren(
+            el("div", { class: "banner-left" }, [
+              svgIcon("sparkles"),
+              el("span", { text: `Kerkenez Installer v${d.self_update.version} is available (current v${d.self_version}).` }),
+            ]),
+            el("button", {
+              class: "btn btn-primary btn-sm",
+              onclick: () => { toast("Downloading Kerkenez Installer update…", false); ipc({ cmd: "self_update" }); },
+            }, [svgIcon("download", "sm"), "Update Installer"])
+          );
+        } else {
+          selfBanner.style.display = "none";
+        }
+
+        // Category tab counts (respecting active search query)
+        const qApps = d.apps.filter(matchesQuery);
+        document.getElementById("cntAll").textContent = String(qApps.length);
+        document.getElementById("cntSuite").textContent = String(qApps.filter(a => unifiedCategory(a.section) === "suite").length);
+        document.getElementById("cntSpec").textContent = String(qApps.filter(a => unifiedCategory(a.section) === "specialized").length);
+        document.getElementById("cntGaming").textContent = String(qApps.filter(a => unifiedCategory(a.section) === "gaming").length);
+
+        const updates = d.apps.filter(a => a.status === "update_available" && matchesFilter(a));
+        const installed = d.apps.filter(a => ["up_to_date", "ahead_of_remote", "ignored"].includes(a.status) && matchesFilter(a));
+        const available = d.apps.filter(a => ["not_installed", "no_release"].includes(a.status) && matchesFilter(a));
+
+        // Summary counters
+        const statUpd = document.getElementById("statUpdates");
+        statUpd.style.display = updates.length > 0 ? "inline-flex" : "none";
+        statUpd.classList.toggle("has-updates", updates.length > 0);
+        document.getElementById("statUpdatesNum").textContent = String(updates.length);
+        document.getElementById("statInstalledNum").textContent = String(installed.length);
+        document.getElementById("statAvailableNum").textContent = String(available.length);
+
+        const anim = state.shouldAnimate;
+        state.shouldAnimate = false;
+
+        const updSec = document.getElementById("updatesSection");
+        document.getElementById("updatesCount").textContent = String(updates.length);
+        updSec.style.display = updates.length > 0 ? "flex" : "none";
+        document.getElementById("updatesList").replaceChildren(
+          ...updates.map((a, i) => renderUpdateCard(a, anim ? i : -1))
+        );
+
+        document.getElementById("installedCount").textContent = String(installed.length);
+        document.getElementById("installedList").replaceChildren(
+          ...(installed.length
+            ? installed.map((a, i) => renderInstalledCard(a, anim ? i : -1))
+            : [el("div", { class: "empty", text: "No matching installed apps." })])
+        );
+
+        // Multi-select header controls
+        const selectableAvail = available.filter(isSelectable);
+        const allSelected = selectableAvail.length > 0 && selectableAvail.every(a => state.selectedKeys.has(a.key));
+        const selectAllBtn = document.getElementById("btnSelectAllAvail");
+        const multiHint = document.getElementById("multiHint");
+        const selBadge = document.getElementById("selectedBadge");
+
+        selectAllBtn.style.display = selectableAvail.length > 0 ? "inline-flex" : "none";
+        selectAllBtn.textContent = allSelected ? "Clear Selection" : `Select All (${selectableAvail.length})`;
+        multiHint.style.display = selectableAvail.length > 0 && state.selectedKeys.size === 0 ? "inline" : "none";
+        selBadge.style.display = state.selectedKeys.size > 0 ? "inline-flex" : "none";
+        selBadge.textContent = `${state.selectedKeys.size} selected`;
+
+        document.getElementById("availableCount").textContent = String(available.length);
+        document.getElementById("availableGrid").replaceChildren(
+          ...(available.length
+            ? available.map((a, i) => renderAvailableCard(a, anim ? i : -1))
+            : [el("div", { class: "empty", text: "All apps in this view are already installed." })])
+        );
+
+        renderQueueDock();
+        if (state.inspectorKey) renderInspectorContent(state.inspectorKey);
+      }
+
+      function renderUpdateAction(app) {
+        const q = queueItemFor(app.key);
+        if (!q) {
+          return el("button", {
+            class: "btn btn-primary btn-sm btn-primary-slot",
+            onclick: () => ipc({ cmd: "enqueue_update", key: app.key }),
+          }, [svgIcon("download", "sm"), "Update"]);
+        }
+        if (q.status === "queued") {
+          return el("button", {
+            class: "btn btn-sm btn-primary-slot",
+            title: "Click to cancel",
+            onclick: () => ipc({ cmd: "remove_queue_item", key: app.key }),
+          }, ["Queued", svgIcon("x", "sm")]);
+        }
+        if (q.status === "downloading") {
+          return el("span", { class: "pill accent btn-primary-slot" }, [svgIcon("download", "sm"), "Downloading…"]);
+        }
+        if (q.status === "staged") {
+          return el("span", { class: "pill ok btn-primary-slot" }, [svgIcon("check", "sm"), "Staged"]);
+        }
+        return el("button", {
+          class: "btn btn-primary btn-sm btn-primary-slot",
+          title: q.error || "Download failed",
+          onclick: () => ipc({ cmd: "enqueue_update", key: app.key }),
+        }, ["Retry"]);
+      }
+
+      function renderUpdateCard(app, staggerIdx) {
+        const q = queueItemFor(app.key);
+        const cat = unifiedCategory(app.section);
+        const sizeLabel = formatBytes(app.asset_size);
+        const pills = [
+          el("span", { class: "pill accent mono", text: `${app.local_version || "?"} → ${app.remote_version || "?"}` }),
+          app.is_self ? el("span", { class: "pill accent", text: "Self · Applies Last" }) : null,
+          el("span", { class: `pill cat-${cat}`, text: categoryLabel(app.section) }),
+          sizeLabel ? el("span", { class: "pill mono", text: sizeLabel }) : null,
+          app.installed_hive ? el("span", { class: "pill mono", text: app.installed_hive.toUpperCase() }) : null,
+          app.cli_installed ? el("span", { class: "pill ok mono", text: app.cli_executable }) : null,
+          app.requires_elevation ? el("span", { class: "pill warn" }, [svgIcon("shield", "sm"), "UAC"]) : null,
+          (q && q.status === "failed") ? el("span", { class: "pill err", text: q.error || "Failed" }) : null,
+        ];
+
+        const card = el("div", {
+          class: "card update-card" + (staggerIdx >= 0 ? " animate-in" : ""),
+          style: staggerIdx >= 0 ? `--stagger:${Math.min(staggerIdx, 10)};` : null,
+        }, [
+          el("div", { class: "row-layout" }, [
+            el("div", { class: "row-main" }, [
+              appMonogram(app),
+              el("div", { class: "row-info" }, [
+                el("div", { class: "card-title" }, [
+                  el("button", { class: "title-btn", text: app.name, onclick: () => openInspector(app.key) }),
+                  ...pills,
+                ]),
+                el("div", { class: "card-path", text: app.install_location || "" }),
+              ]),
+            ]),
+            el("div", { class: "row-actions" }, [
+              el("button", {
+                class: "btn btn-ghost btn-sm",
+                title: "View release notes",
+                onclick: () => ipc({ cmd: "open_release_notes", key: app.key }),
+              }, [svgIcon("notes", "sm"), "Notes"]),
+              repoLinkBtn(app, ""),
+              el("button", {
+                class: "btn btn-ghost btn-icon-sm",
+                title: "Open install folder",
+                onclick: () => ipc({ cmd: "open_folder", key: app.key }),
+              }, [svgIcon("folder", "sm")]),
+              el("button", {
+                class: "btn btn-ghost btn-sm",
+                text: "Ignore",
+                onclick: () => ipc({ cmd: "toggle_ignore", key: app.key, ignored: true }),
+              }),
+              renderUpdateAction(app),
+              el("span", { class: "action-spacer", "aria-hidden": "true" }),
+            ]),
+          ]),
+        ]);
+        return attachSpotlight(card);
+      }
+
+      function renderInstalledCard(app, staggerIdx) {
+        const cat = unifiedCategory(app.section);
+        let statusPill;
+        if (app.status === "ignored") statusPill = el("span", { class: "pill warn", text: "Ignored" });
+        else if (app.status === "ahead_of_remote") statusPill = el("span", { class: "pill accent mono", text: `v${app.local_version} (Ahead)` });
+        else statusPill = el("span", { class: "pill ok mono", text: `v${app.local_version || "?"}` });
+
+        const cliSlot = app.cli_executable
+          ? el("button", {
+              class: "btn btn-sm btn-cli" + (app.cli_installed ? " is-installed" : ""),
+              title: app.cli_installed ? `Remove ${app.cli_executable}` : `Install ${app.cli_executable} to PATH`,
+              onclick: () => {
+                if (!app.cli_installed) toast(`Installing ${app.cli_executable}…`, false);
+                ipc({ cmd: "toggle_cli", key: app.key, install: !app.cli_installed });
+              },
+            }, [svgIcon("terminal", "sm"), app.cli_installed ? "CLI ✓" : "+ CLI"])
+          : el("span", { class: "action-spacer", "aria-hidden": "true" });
+
+        const primarySlot = app.is_self
+          ? el("span", { class: "pill accent btn-primary-slot", text: "Running" })
+          : el("button", {
+              class: "btn btn-sm btn-launch btn-primary-slot",
+              onclick: () => ipc({ cmd: "launch_app", key: app.key }),
+            }, [svgIcon("play", "sm"), "Launch"]);
+
+        const uninstallSlot = app.is_self
+          ? el("span", { class: "action-spacer", "aria-hidden": "true" })
+          : el("button", {
+              class: "btn btn-ghost btn-icon-sm btn-danger",
+              title: `Uninstall ${app.name}`,
+              onclick: () => ipc({ cmd: "uninstall_app", key: app.key }),
+            }, [svgIcon("trash", "sm")]);
+
+        const card = el("div", {
+          class: "card" + (staggerIdx >= 0 ? " animate-in" : ""),
+          style: staggerIdx >= 0 ? `--stagger:${Math.min(staggerIdx, 12)};` : null,
+        }, [
+          el("div", { class: "row-layout" }, [
+            el("div", { class: "row-main" }, [
+              appMonogram(app),
+              el("div", { class: "row-info" }, [
+                el("div", { class: "card-title" }, [
+                  el("button", { class: "title-btn", text: app.name, onclick: () => openInspector(app.key) }),
+                  statusPill,
+                  app.is_self ? el("span", { class: "pill accent", text: "Self" }) : null,
+                  el("span", { class: `pill cat-${cat}`, text: categoryLabel(app.section) }),
+                  app.installed_hive ? el("span", { class: "pill mono", text: app.installed_hive.toUpperCase() }) : null,
+                ]),
+                el("div", { class: "card-path", text: app.install_location || "" }),
+              ]),
+            ]),
+            el("div", { class: "row-actions" }, [
+              cliSlot,
+              repoLinkBtn(app, ""),
+              el("button", {
+                class: "btn btn-ghost btn-icon-sm",
+                title: "Open install folder",
+                onclick: () => ipc({ cmd: "open_folder", key: app.key }),
+              }, [svgIcon("folder", "sm")]),
+              el("button", {
+                class: "btn btn-ghost btn-sm",
+                text: app.status === "ignored" ? "Unignore" : "Ignore",
+                onclick: () => ipc({ cmd: "toggle_ignore", key: app.key, ignored: app.status !== "ignored" }),
+              }),
+              primarySlot,
+              uninstallSlot,
+            ]),
+          ]),
+        ]);
+        return attachSpotlight(card);
+      }
+
+      function toggleSelect(key) {
+        if (state.selectedKeys.has(key)) state.selectedKeys.delete(key);
+        else state.selectedKeys.add(key);
+        render();
+      }
+
+      function renderAvailableCard(app, staggerIdx) {
+        const isExpanded = state.expandedKey === app.key;
+        const canInstall = app.status === "not_installed";
+        const q = queueItemFor(app.key);
+        const selectable = isSelectable(app);
+        const isSelected = state.selectedKeys.has(app.key);
+        const cat = unifiedCategory(app.section);
+        const sizeLabel = formatBytes(app.asset_size);
+
+        const pills = [
+          el("span", { class: `pill cat-${cat}`, text: categoryLabel(app.section) }),
+          app.stack ? el("span", { class: "pill mono", text: app.stack }) : null,
+          app.remote_version ? el("span", { class: "pill mono", text: "v" + app.remote_version }) : el("span", { class: "pill", text: "No release" }),
+          sizeLabel ? el("span", { class: "pill mono", text: sizeLabel }) : null,
+          app.install_scope === "machine" ? el("span", { class: "pill warn" }, [svgIcon("shield", "sm"), "Admin"]) : null,
+          !app.dotnet_ok ? el("span", { class: "pill warn", text: ".NET 10 missing" }) : null,
+          !app.windows_ok ? el("span", { class: "pill err", text: `Win11 ${app.min_windows_build}+` }) : null,
+          (q && q.status === "queued") ? el("span", { class: "pill", text: "Queued" }) : null,
+          (q && q.status === "downloading") ? el("span", { class: "pill accent", text: "Downloading…" }) : null,
+          (q && q.status === "staged") ? el("span", { class: "pill ok" }, [svgIcon("check", "sm"), "Staged"]) : null,
+          (q && q.status === "failed") ? el("span", { class: "pill err", text: q.error || "Failed" }) : null,
+        ];
+
+        const selector = selectable
+          ? el("button", {
+              class: "select-indicator",
+              type: "button",
+              title: isSelected ? "Deselect" : "Select for batch install",
+              "aria-pressed": isSelected ? "true" : "false",
+              onclick: (e) => { e.stopPropagation(); toggleSelect(app.key); },
+            }, [svgIcon("check", "sm")])
+          : null;
+
+        let rightActions = [];
+        if (canInstall) {
+          if (q && q.status === "queued") {
+            rightActions.push(el("button", {
+              class: "btn btn-sm btn-primary-slot",
+              onclick: (e) => { e.stopPropagation(); ipc({ cmd: "remove_queue_item", key: app.key }); },
+            }, ["Cancel", svgIcon("x", "sm")]));
+          } else if (q && q.status === "downloading") {
+            rightActions.push(el("span", { class: "pill accent btn-primary-slot" }, [svgIcon("download", "sm"), "Downloading"]));
+          } else if (q && q.status === "staged") {
+            rightActions.push(el("button", {
+              class: "btn btn-sm btn-primary-slot",
+              onclick: (e) => { e.stopPropagation(); ipc({ cmd: "remove_queue_item", key: app.key }); },
+            }, ["Remove"]));
+          } else {
+            rightActions.push(el("button", {
+              class: "btn btn-ghost btn-icon-sm",
+              title: isExpanded ? "Hide install options" : "Configure install location & options",
+              onclick: (e) => {
+                e.stopPropagation();
+                state.expandedKey = isExpanded ? null : app.key;
+                render();
+              },
+            }, [svgIcon("sliders", "sm")]));
+            rightActions.push(el("button", {
+              class: "btn btn-primary btn-sm btn-primary-slot",
+              disabled: !app.windows_ok,
+              onclick: (e) => {
+                e.stopPropagation();
+                if (hasUnmetAdvisory(app)) {
+                  state.expandedKey = app.key;
+                  render();
+                  return;
+                }
+                state.selectedKeys.delete(app.key);
+                ipc({
+                  cmd: "enqueue_install",
+                  key: app.key,
+                  custom_dir: null,
+                  install_cli: !!app.cli_executable,
+                  create_start_menu: true,
+                  create_desktop: true,
+                });
+                toast(`Added ${app.name} to queue.`, false);
+              },
+            }, [svgIcon("download", "sm"), q && q.status === "failed" ? "Retry" : "Install"]));
+          }
+        }
+
+        let panel = null;
+        if (isExpanded && canInstall && (!q || q.status === "failed")) {
+          const dirInput = el("input", { type: "text", value: app.default_install_dir || "" });
+          const cbSm = el("input", { type: "checkbox", checked: true });
+          const cbDt = el("input", { type: "checkbox", checked: true });
+          const cbCli = app.cli_executable ? el("input", { type: "checkbox", checked: true }) : null;
+
+          const callouts = [];
+          if (!app.dotnet_ok) {
+            callouts.push(el("div", { class: "callout" }, [
+              el("span", { text: `Requires .NET Desktop Runtime (${app.requires_dot_net}).` }),
+              el("button", {
+                class: "btn btn-sm",
+                text: "Get .NET 10 ↗",
+                onclick: () => ipc({ cmd: "open_external", target: "dotnet10" }),
+              }),
+            ]));
+          }
+          for (const rec of (app.recommendations || [])) {
+            if (!rec.satisfied) {
+              callouts.push(el("div", { class: "callout" }, [
+                el("span", { text: rec.message }),
+                rec.app_repo ? el("button", {
+                  class: "btn btn-sm",
+                  text: `View ${rec.app_repo}`,
+                  onclick: () => {
+                    state.expandedKey = rec.app_repo;
+                    state.section = "all";
+                    document.querySelectorAll(".tab-btn").forEach(c => c.classList.toggle("active", c.dataset.sec === "all"));
+                    state.shouldAnimate = true;
+                    render();
+                  },
+                }) : null,
+              ]));
+            }
+          }
+
+          panel = el("div", { class: "install-panel", onclick: (e) => e.stopPropagation() }, [
+            ...callouts,
+            el("div", { class: "field-row" }, [
+              dirInput,
+              el("button", {
+                class: "btn btn-sm",
+                text: "Browse…",
+                onclick: () => {
+                  state.browseTarget = dirInput;
+                  ipc({ cmd: "browse_folder", initial_dir: dirInput.value });
+                },
+              }),
+            ]),
+            el("label", { class: "check" }, [cbSm, "Start Menu shortcut (Programs\\Kerkenez)"]),
+            el("label", { class: "check" }, [cbDt, "Desktop shortcut"]),
+            cbCli ? el("label", { class: "check" }, [cbCli, `Install CLI tool (${app.cli_executable}) to PATH`]) : null,
+            el("div", { class: "actions" }, [
+              el("button", {
+                class: "btn btn-primary btn-sm",
+                disabled: !app.windows_ok,
+                onclick: () => {
+                  state.selectedKeys.delete(app.key);
+                  ipc({
+                    cmd: "enqueue_install",
+                    key: app.key,
+                    custom_dir: dirInput.value.trim() || null,
+                    install_cli: cbCli ? cbCli.checked : false,
+                    create_start_menu: cbSm.checked,
+                    create_desktop: cbDt.checked,
+                  });
+                  state.expandedKey = null;
+                  toast(`Added ${app.name} to queue.`, false);
+                },
+              }, [svgIcon("download", "sm"), "Add to Queue"]),
+              el("button", {
+                class: "btn btn-ghost btn-sm",
+                text: "Close",
+                onclick: () => { state.expandedKey = null; render(); },
+              }),
+            ]),
+          ]);
+        }
+
+        const cardCls = [
+          "card", "avail-card",
+          selectable ? "selectable" : "",
+          isSelected ? "is-selected" : "",
+          staggerIdx >= 0 ? "animate-in" : "",
+        ].filter(Boolean).join(" ");
+
+        const card = el("div", {
+          class: cardCls,
+          style: staggerIdx >= 0 ? `--stagger:${Math.min(staggerIdx, 12)};` : null,
+          onclick: (e) => {
+            if (!selectable) return;
+            if (e.target.closest("button, input, a, .install-panel")) return;
+            toggleSelect(app.key);
+          },
+        }, [
+          el("div", { class: "card-top" }, [
+            el("div", { class: "card-identity" }, [
+              appMonogram(app),
+              el("div", { class: "card-title-wrap" }, [
+                el("div", { class: "card-title" }, [
+                  el("button", {
+                    class: "title-btn",
+                    text: app.name,
+                    onclick: (e) => { e.stopPropagation(); openInspector(app.key); },
+                  }),
+                ]),
+                el("div", { class: "card-sub", text: app.key }),
+              ]),
+            ]),
+            selector,
+          ]),
+          el("div", { class: "card-desc", text: app.description || "Platform-native Windows utility from KerkenezDev." }),
+          el("div", { class: "pills" }, pills),
+          panel,
+          el("div", { class: "card-footer" }, [
+            repoLinkBtn(app, "GitHub"),
+            el("div", { class: "actions" }, rightActions),
+          ]),
+        ]);
+        return attachSpotlight(card);
+      }
+
+      /* Slide-Over App Inspector Drawer */
+      function openInspector(key) {
+        state.inspectorKey = key;
+        renderInspectorContent(key);
+        document.getElementById("drawerBackdrop").classList.add("open");
+        const dr = document.getElementById("inspectorDrawer");
+        dr.classList.add("open");
+        dr.setAttribute("aria-hidden", "false");
+      }
+
+      function closeInspector() {
+        state.inspectorKey = null;
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        const dr = document.getElementById("inspectorDrawer");
+        dr.classList.remove("open");
+        dr.setAttribute("aria-hidden", "true");
+      }
+
+      function renderInspectorContent(key) {
+        const app = state.data && state.data.apps.find(a => a.key === key);
+        if (!app) { closeInspector(); return; }
+
+        document.getElementById("drawerTitleArea").replaceChildren(
+          appMonogram(app),
+          el("div", { class: "card-title-wrap" }, [
+            el("div", { class: "card-title", text: app.name }),
+            el("div", { class: "card-sub", text: app.key }),
+          ])
+        );
+
+        const bodyChildren = [
+          el("div", { class: "pills" }, [
+            el("span", { class: `pill cat-${unifiedCategory(app.section)}`, text: categoryLabel(app.section) }),
+            app.project_status ? el("span", { class: "pill", text: app.project_status }) : null,
+            app.status === "update_available" ? el("span", { class: "pill accent", text: "Update ready" }) : null,
+            app.status === "up_to_date" ? el("span", { class: "pill ok", text: "Up to date" }) : null,
+            app.requires_elevation ? el("span", { class: "pill warn" }, [svgIcon("shield", "sm"), "UAC"]) : null,
+          ]),
+          el("p", { class: "drawer-desc", text: app.description || "No description provided." }),
+          el("div", { class: "meta-grid" }, [
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Latest Release" }),
+              el("span", { class: "meta-val mono", text: app.remote_version ? "v" + app.remote_version : "None" }),
+            ]),
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Installed" }),
+              el("span", { class: "meta-val mono", text: app.local_version ? "v" + app.local_version : "Not installed" }),
+            ]),
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Download Size" }),
+              el("span", { class: "meta-val mono", text: formatBytes(app.asset_size) || "—" }),
+            ]),
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Published" }),
+              el("span", { class: "meta-val", text: formatDate(app.published_at) || "—" }),
+            ]),
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Stack" }),
+              el("span", { class: "meta-val", text: app.stack || "—" }),
+            ]),
+            el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Scope / Hive" }),
+              el("span", { class: "meta-val mono", text: (app.installed_hive || (app.install_scope === "machine" ? "HKLM" : "HKCU")).toUpperCase() }),
+            ]),
+            app.cli_executable ? el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "CLI Tool" }),
+              el("span", { class: "meta-val mono", text: `${app.cli_executable}${app.cli_installed ? " (installed)" : ""}` }),
+            ]) : null,
+            app.package_type ? el("div", { class: "meta-cell" }, [
+              el("span", { class: "meta-label", text: "Package" }),
+              el("span", { class: "meta-val mono", text: app.package_type }),
+            ]) : null,
+          ]),
+          (app.install_location || app.default_install_dir) ? el("div", { class: "meta-cell" }, [
+            el("span", { class: "meta-label", text: app.install_location ? "Install Path" : "Default Install Path" }),
+            el("span", { class: "meta-val mono", text: app.install_location || app.default_install_dir }),
+          ]) : null,
+        ];
+
+        if (!app.dotnet_ok) {
+          bodyChildren.push(el("div", { class: "callout" }, [
+            el("span", { text: `Requires .NET Desktop Runtime (${app.requires_dot_net}).` }),
+            el("button", { class: "btn btn-sm", text: "Get .NET 10 ↗", onclick: () => ipc({ cmd: "open_external", target: "dotnet10" }) }),
+          ]));
+        }
+        for (const rec of (app.recommendations || [])) {
+          if (!rec.satisfied) {
+            bodyChildren.push(el("div", { class: "callout" }, [el("span", { text: rec.message })]));
+          }
+        }
+
+        bodyChildren.push(el("div", { class: "drawer-links" }, [
+          el("button", {
+            class: "btn btn-sm",
+            onclick: () => ipc({ cmd: "open_repo", key: app.key }),
+          }, [svgIcon("github", "sm"), "Open on GitHub", svgIcon("arrowUpRight", "sm")]),
+          app.release_url ? el("button", {
+            class: "btn btn-sm",
+            onclick: () => ipc({ cmd: "open_release_notes", key: app.key }),
+          }, [svgIcon("notes", "sm"), "Release Notes", svgIcon("arrowUpRight", "sm")]) : null,
+        ]));
+
+        document.getElementById("drawerBody").replaceChildren(...bodyChildren);
+
+        const footerActions = [];
+        if (app.status === "update_available") {
+          footerActions.push(renderUpdateAction(app));
+        } else if (["up_to_date", "ahead_of_remote", "ignored"].includes(app.status)) {
+          footerActions.push(el("button", { class: "btn btn-sm", onclick: () => ipc({ cmd: "open_folder", key: app.key }) }, [svgIcon("folder", "sm"), "Folder"]));
+          footerActions.push(el("button", { class: "btn btn-primary btn-sm", onclick: () => ipc({ cmd: "launch_app", key: app.key }) }, [svgIcon("play", "sm"), "Launch"]));
+        } else if (app.status === "not_installed") {
+          const q = queueItemFor(app.key);
+          if (!q || q.status === "failed") {
+            footerActions.push(el("button", {
+              class: "btn btn-sm",
+              text: "Configure",
+              onclick: () => {
+                closeInspector();
+                state.expandedKey = app.key;
+                render();
+              },
+            }));
+            footerActions.push(el("button", {
+              class: "btn btn-primary btn-sm",
+              disabled: !app.windows_ok,
+              onclick: () => {
+                state.selectedKeys.delete(app.key);
+                ipc({
+                  cmd: "enqueue_install",
+                  key: app.key,
+                  custom_dir: null,
+                  install_cli: !!app.cli_executable,
+                  create_start_menu: true,
+                  create_desktop: true,
+                });
+                toast(`Added ${app.name} to queue.`, false);
+              },
+            }, [svgIcon("download", "sm"), "Install"]));
+          }
+        }
+        document.getElementById("drawerFooter").replaceChildren(...footerActions);
+      }
+
+      function showConfirmPlan(payload) {
+        const titleEl = document.getElementById("confirmTitle");
+        titleEl.replaceChildren(
+          svgIcon(payload.uac.needs_elevation ? "shield" : "sparkles", "lg"),
+          document.createTextNode(
+            payload.uac.needs_elevation
+              ? `Relaunch & Complete (${payload.ops.length}) — UAC Required`
+              : `Relaunch & Complete (${payload.ops.length})`
+          )
+        );
+
+        const items = payload.ops.map(op =>
+          el("div", { class: "card", style: "padding:9px 11px; gap:5px;" }, [
+            el("div", { style: "font-weight:650;", text: `${op.display_name} → v${op.version}` }),
+            el("div", { class: "card-path", text: op.install_dir }),
+            el("div", { class: "pills" }, [
+              el("span", { class: "pill ok" }, [svgIcon("check", "sm"), "SHA-256 verified"]),
+              op.cli ? el("span", { class: "pill accent mono", text: `+ ${op.cli}` }) : null,
+            ]),
+          ])
+        );
+
+        const children = [...items];
+        if (payload.ops.some(op => (op.key || "").toLowerCase() === "kerkenezinstaller")) {
+          children.push(el("div", { class: "callout", style: "border-color:var(--accent-ring); background:var(--accent-soft); color:var(--ink);" }, [
+            el("span", { text: "Kerkenez Installer will update last and relaunch itself automatically after other apps complete." }),
+          ]));
+        }
+        if (payload.uac.needs_elevation) {
+          children.push(el("div", { class: "callout" }, [
+            el("span", { text: "Administrator approval is needed: " + payload.uac.reasons.join("; ") }),
+          ]));
+        }
+        document.getElementById("confirmBody").replaceChildren(...children);
+        document.getElementById("confirmBackdrop").classList.add("open");
+      }
+
+      function openSettings(firstRunMode) {
+        if (!state.data) return;
+        state.isFirstRunModal = !!firstRunMode;
+        document.getElementById("settingsTitle").replaceChildren(
+          svgIcon(firstRunMode ? "sparkles" : "settings", "lg"),
+          document.createTextNode(firstRunMode ? "Welcome to Kerkenez Installer" : "Settings")
+        );
+        document.getElementById("firstRunIntro").style.display = firstRunMode ? "block" : "none";
+        document.getElementById("firstRunShortcuts").style.display = firstRunMode ? "flex" : "none";
+        const showRelocate = firstRunMode && !!state.data.needs_relocation;
+        document.getElementById("relocateRow").style.display = showRelocate ? "flex" : "none";
+        if (showRelocate) {
+          document.getElementById("optRelocateSelf").checked = true;
+          document.getElementById("relocateLabel").textContent =
+            `Install to ${state.data.default_self_dir} (recommended for startup check & shortcuts)`;
+        }
+        document.getElementById("regularShortcutBtns").style.display = firstRunMode ? "none" : "flex";
+        document.getElementById("btnCloseSettings").textContent = firstRunMode ? "Skip for Now" : "Close";
+        document.getElementById("btnSaveSettings").textContent = firstRunMode ? "Save & Continue" : "Save";
+
+        document.getElementById("optStartupCheck").checked = firstRunMode ? true : !!state.data.settings.startup_check_enabled;
+        document.getElementById("optBalloon").checked = firstRunMode ? true : !!state.data.settings.show_balloon;
+        document.getElementById("optInstallRoot").value = state.data.settings.default_install_root || "";
+        document.getElementById("settingsBackdrop").classList.add("open");
+      }
+
+      /* Hydrate static icon buttons */
+      document.getElementById("searchIconSlot").appendChild(svgIcon("search", "sm"));
+      document.getElementById("btnClearSearch").appendChild(svgIcon("x", "sm"));
+      document.getElementById("btnRefresh").replaceChildren(svgIcon("refresh", "sm"), document.createTextNode("Refresh"));
+      document.getElementById("btnSettings").replaceChildren(svgIcon("settings", "sm"), document.createTextNode("Settings"));
+      document.getElementById("btnUpdateAll").replaceChildren(svgIcon("download", "sm"), document.createTextNode("Update All"));
+      document.getElementById("btnCloseDrawer").appendChild(svgIcon("x"));
+      document.getElementById("btnOpenWebsite").replaceChildren(document.createTextNode("kerkenez.dev"), svgIcon("arrowUpRight", "sm"));
+      document.getElementById("btnOpenGithub").replaceChildren(svgIcon("github", "sm"), document.createTextNode("GitHub Org"), svgIcon("arrowUpRight", "sm"));
+
+      /* Backend Event Bridge */
+      window.__onBackendEvent = function (evt) {
+        if (!evt || !evt.type) return;
+        if (evt.type === "state") {
+          const firstData = !state.data;
+          setRefreshing(false);
+          hideToast();
+          state.data = evt.payload;
+          if (Array.isArray(evt.payload.queue)) state.queue = evt.payload.queue;
+          if (firstData) state.shouldAnimate = true;
+          render();
+          if (evt.payload.first_run && !state.firstRunShown) {
+            state.firstRunShown = true;
+            openSettings(true);
+          }
+        } else if (evt.type === "queue_update") {
+          state.queue = evt.queue || [];
+          render();
+        } else if (evt.type === "plan_ready") {
+          showConfirmPlan(evt.payload);
+        } else if (evt.type === "apply_done") {
+          state.applying = false;
+          document.getElementById("confirmBackdrop").classList.remove("open");
+          state.expandedKey = null;
+          if (evt.payload.ok) toast(`Applied ${evt.payload.applied_count || 0} app(s) cleanly!`, false);
+          else toast(evt.payload.message || "Some operations failed.", true);
+          renderQueueDock();
+        } else if (evt.type === "folder_picked") {
+          if (evt.path && state.browseTarget) state.browseTarget.value = evt.path;
+          state.browseTarget = null;
+        } else if (evt.type === "toast") {
+          toast(evt.message, !!evt.error);
+        }
+      };
+
+      /* Wire UI Events */
+      document.getElementById("btnTheme").addEventListener("click", cycleTheme);
+      document.getElementById("btnRefresh").addEventListener("click", () => {
+        setRefreshing(true);
+        ipc({ cmd: "refresh" });
+      });
+      document.getElementById("btnUpdateAll").addEventListener("click", () => {
+        ipc({ cmd: "enqueue_update_all" });
+        toast("Queued all available updates.", false);
+      });
+      document.getElementById("btnClearQueue").addEventListener("click", () => ipc({ cmd: "clear_queue" }));
+      document.getElementById("btnApplyQueue").addEventListener("click", () => ipc({ cmd: "request_apply_queue" }));
+      document.getElementById("btnSettings").addEventListener("click", () => openSettings(false));
+      document.getElementById("btnCloseDrawer").addEventListener("click", closeInspector);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeInspector);
+
+      document.getElementById("btnSelectAllAvail").addEventListener("click", () => {
+        if (!state.data) return;
+        const selectable = state.data.apps.filter(a => ["not_installed", "no_release"].includes(a.status) && matchesFilter(a) && isSelectable(a));
+        const allSel = selectable.length > 0 && selectable.every(a => state.selectedKeys.has(a.key));
+        if (allSel) selectable.forEach(a => state.selectedKeys.delete(a.key));
+        else selectable.forEach(a => state.selectedKeys.add(a.key));
+        render();
+      });
+
+      document.getElementById("btStartMenu").addEventListener("click", () => { state.batchOpts.startMenu = !state.batchOpts.startMenu; renderBatchBar(); });
+      document.getElementById("btDesktop").addEventListener("click", () => { state.batchOpts.desktop = !state.batchOpts.desktop; renderBatchBar(); });
+      document.getElementById("btCli").addEventListener("click", () => { state.batchOpts.cli = !state.batchOpts.cli; renderBatchBar(); });
+      document.getElementById("btnBatchClear").addEventListener("click", () => { state.selectedKeys.clear(); render(); });
+      document.getElementById("btnBatchInstall").addEventListener("click", () => {
+        const keys = Array.from(state.selectedKeys);
+        if (!keys.length) return;
+        state.selectedKeys.clear();
+        ipc({
+          cmd: "enqueue_install_batch",
+          keys,
+          install_cli: state.batchOpts.cli,
+          create_start_menu: state.batchOpts.startMenu,
+          create_desktop: state.batchOpts.desktop,
+        });
+        render();
+      });
+
+      document.getElementById("statUpdates").addEventListener("click", () => document.getElementById("updatesSection").scrollIntoView({ behavior: "smooth" }));
+      document.getElementById("statInstalled").addEventListener("click", () => document.getElementById("installedSection").scrollIntoView({ behavior: "smooth" }));
+      document.getElementById("statAvailable").addEventListener("click", () => document.getElementById("availableSection").scrollIntoView({ behavior: "smooth" }));
+
+      document.getElementById("btnCloseSettings").addEventListener("click", () => {
+        document.getElementById("settingsBackdrop").classList.remove("open");
+        if (state.isFirstRunModal) {
+          state.isFirstRunModal = false;
+          ipc({ cmd: "dismiss_first_run" });
+        }
+      });
+      document.getElementById("btnSaveSettings").addEventListener("click", () => {
+        const isFirst = state.isFirstRunModal;
+        state.isFirstRunModal = false;
+        ipc({
+          cmd: "update_settings",
+          startup_check_enabled: document.getElementById("optStartupCheck").checked,
+          show_balloon: document.getElementById("optBalloon").checked,
+          default_install_root: document.getElementById("optInstallRoot").value.trim() || null,
+          create_start_menu: isFirst ? document.getElementById("optFirstStartMenu").checked : false,
+          create_desktop: isFirst ? document.getElementById("optFirstDesktop").checked : false,
+          relocate_self: isFirst && !!state.data.needs_relocation && document.getElementById("optRelocateSelf").checked,
+        });
+        document.getElementById("settingsBackdrop").classList.remove("open");
+      });
+      document.getElementById("btnBrowseRoot").addEventListener("click", () => {
+        const inp = document.getElementById("optInstallRoot");
+        state.browseTarget = inp;
+        ipc({ cmd: "browse_folder", initial_dir: inp.value });
+      });
+      document.getElementById("btnSelfStartMenu").addEventListener("click", () => ipc({ cmd: "create_self_shortcuts", start_menu: true, desktop: false }));
+      document.getElementById("btnSelfDesktop").addEventListener("click", () => ipc({ cmd: "create_self_shortcuts", start_menu: false, desktop: true }));
+      document.getElementById("btnOpenWebsite").addEventListener("click", () => ipc({ cmd: "open_external", target: "website" }));
+      document.getElementById("btnOpenGithub").addEventListener("click", () => ipc({ cmd: "open_external", target: "github" }));
+
+      document.getElementById("btnCancelPlan").addEventListener("click", () => document.getElementById("confirmBackdrop").classList.remove("open"));
+      document.getElementById("btnApplyPlan").addEventListener("click", () => {
+        document.getElementById("confirmBackdrop").classList.remove("open");
+        state.applying = true;
+        renderQueueDock();
+        toast("Applying staged queue…", false);
+        ipc({ cmd: "apply_queue" });
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          state.section = btn.dataset.sec;
+          state.shouldAnimate = true;
+          render();
+        });
+      });
+
+      const searchBox = document.getElementById("searchBox");
+      const clearSearchBtn = document.getElementById("btnClearSearch");
+      searchBox.addEventListener("input", (e) => {
+        state.query = e.target.value || "";
+        clearSearchBtn.classList.toggle("show", state.query.length > 0);
+        render();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        state.query = "";
+        searchBox.value = "";
+        clearSearchBtn.classList.remove("show");
+        searchBox.focus();
+        render();
+      });
+
+      /* Keyboard Shortcuts (Ctrl+K / / / Esc / Ctrl+R) */
+      document.addEventListener("keydown", (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          searchBox.focus();
+          searchBox.select();
+        } else if (e.key === "/" && tag !== "input" && tag !== "textarea") {
+          e.preventDefault();
+          searchBox.focus();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r" || e.key === "F5") {
+          e.preventDefault();
+          if (!state.refreshing) {
+            setRefreshing(true);
+            ipc({ cmd: "refresh" });
+          }
+        } else if (e.key === "Escape") {
+          if (document.getElementById("confirmBackdrop").classList.contains("open")) {
+            document.getElementById("confirmBackdrop").classList.remove("open");
+          } else if (document.getElementById("settingsBackdrop").classList.contains("open")) {
+            document.getElementById("btnCloseSettings").click();
+          } else if (state.inspectorKey) {
+            closeInspector();
+          } else if (state.expandedKey) {
+            state.expandedKey = null;
+            render();
+          } else if (state.selectedKeys.size > 0) {
+            state.selectedKeys.clear();
+            render();
+          } else if (state.query) {
+            state.query = "";
+            searchBox.value = "";
+            clearSearchBtn.classList.remove("show");
+            searchBox.blur();
+            render();
+          }
+        }
+      });
+
+      loadTheme();
+      setRefreshing(true);
+      ipc({ cmd: "get_state" });
+    })();
+  </script>
+</body>
+</html>
