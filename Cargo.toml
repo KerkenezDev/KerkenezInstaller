@@ -1,6 +1,6 @@
 [package]
 name = "KerkenezInstaller"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 license = "MIT"
 description = "Lightweight native Windows installer and update checker for the KerkenezDev suite"
